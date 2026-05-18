@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Quality Analysis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 90%;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: #95a5a6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: block;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .safe-bg {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .unsafe-bg {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Confidence Component */
+        .confidence-section {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .confidence-bar-bg {
+            background-color: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .confidence-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Dynamic Bar Colors */
+        .bar-safe { background-color: #2ecc71; }
+        .bar-unsafe { background-color: #e74c3c; }
+
+        .confidence-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+
+        .confidence-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .btn-retry {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: #2c3e50;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-retry:hover {
+            background-color: #34495e;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Water Analysis Result</h1>
+        
+        <div class="result-label">Classification</div>
+        
+        {% if prediction == 'Safe' %}
+            <div class="status-badge safe-bg">Potable (Safe)</div>
+        {% else %}
+            <div class="status-badge unsafe-bg">Non-Potable</div>
+        {% endif %}
+
+        <div class="confidence-section">
+            <div class="confidence-value">{{ confidence }}%</div>
+            
+            <div class="confidence-bar-bg">
+                <div class="confidence-bar-fill {% if prediction == 'Safe' %}bar-safe{% else %}bar-unsafe{% endif %}" 
+                     style="width: {{ confidence }}%;">
+                </div>
+            </div>
+            
+            <div class="confidence-text">
+                {% if prediction == 'Safe' %}
+                    AI is confident this water is safe
+                {% else %}
+                    AI is confident this water is unsafe
+                {% endif %}
+            </div>
+        </div>
+
+        <a href="/" class="btn-retry">New Assessment</a>
+    </div>
+</body>
+
+</html>
